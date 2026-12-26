@@ -1,6 +1,6 @@
 # Use cases
 
-![Use cases available to the loan officer, the supervisor and the cashier](diagrams/use-cases.drawio.png)
+![Use cases available to the loan officer, the supervisor, the cashier and the administrator](diagrams/use-cases.drawio.png)
 
 Every use case requires a signed-in user.
 
@@ -44,3 +44,27 @@ Every use case requires a signed-in user.
 1. The supervisor opens the payment and writes a reason.
 2. The system marks the payment as voided and keeps it in the history.
 3. The system recalculates the balance and reopens the loan if it was paid off.
+
+## Create user
+
+**Actor:** administrator
+
+1. The administrator enters the name, email and role.
+2. The system creates the account and shows a temporary password once.
+3. The administrator gives the password to the user.
+4. The user signs in and sets a new password.
+
+**Exceptions**
+
+- The email is already in use: the system shows which account has it.
+
+## Manage user access
+
+**Actor:** administrator
+**Starts with:** an existing user
+
+The administrator changes the role, resets the password, or deactivates and activates the account.
+
+**Exceptions**
+
+- The administrator tries to deactivate their own account or the only active administrator: the system does not allow it.

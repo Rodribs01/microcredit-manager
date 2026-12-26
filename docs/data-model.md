@@ -8,7 +8,7 @@ Database for the first version.
 
 | Field | Values |
 |---|---|
-| `User.Role` | LoanOfficer, Supervisor, Cashier |
+| `User.Role` | LoanOfficer, Supervisor, Cashier, Administrator |
 | `LoanApplication.Status` | Pending, Approved, Rejected |
 | `Loan.Status` | Active, PaidOff |
 
@@ -16,6 +16,7 @@ Money uses `decimal(18,2)` and rates use `decimal(9,6)`.
 
 ## Rules enforced by the database
 
+- One account per email: unique `User.Email`.
 - One loan per application: unique `Loan.LoanApplicationId`.
 - One installment number per loan: unique `(LoanId, Number)`.
 - One allocation per payment and installment: unique `(PaymentId, InstallmentId)`.
@@ -32,6 +33,9 @@ Money uses `decimal(18,2)` and rates use `decimal(9,6)`.
 - The allocations of a payment add up to `Payment.Amount`.
 - A payment only covers installments of its own loan.
 - Only the latest payment of a loan that is not voided can be voided. Voiding reopens a loan that was paid off.
+- A user with `MustChangePassword` can only set a new password. New accounts and password resets turn it on.
+- The last active administrator cannot be deactivated or lose the role.
+- Users are deactivated, not deleted, so past records keep their author.
 
 ## Calculated, not stored
 
