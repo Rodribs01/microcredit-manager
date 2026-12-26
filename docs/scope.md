@@ -3,7 +3,7 @@
 ## Roles
 
 - **Loan officer:** registers customers and loan applications.
-- **Supervisor:** approves or rejects applications.
+- **Supervisor:** approves or rejects applications and voids payments.
 - **Cashier:** records payments.
 
 ## Features
@@ -14,6 +14,7 @@
 - [ ] Approval, or rejection with a reason
 - [ ] Installment plan generated on approval
 - [ ] Payments recorded in a single transaction
+- [ ] Payment voiding with a reason
 - [ ] List of loans in arrears
 
 ## Business rules
@@ -22,8 +23,10 @@ These rules are defined for this project and do not represent any specific lende
 
 1. Installments are fixed, with interest on the outstanding balance. The last installment absorbs rounding differences.
 2. A partial payment covers late fees first, then interest, then principal.
-3. Late fees start after a three-day grace period, as a daily percentage of the overdue installment.
-4. The user who registers an application cannot approve it.
+3. Late fees start after a three-day grace period, as a daily percentage of the unpaid principal and interest of the installment.
+4. The user who registers an application cannot review it.
+5. The supervisor may approve an amount or term different from the one requested.
+6. Payments are never deleted. A wrong payment is voided with a reason, starting from the latest one.
 
 ## Second stage
 

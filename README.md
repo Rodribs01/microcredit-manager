@@ -2,7 +2,7 @@
 
 Web system for managing microcredits: customers, loan applications, installment plans, payments and arrears.
 
-**Status:** in design. See the [scope of the first version](docs/scope.md).
+**Status:** in design. See the [scope](docs/scope.md), [use cases](docs/use-cases.md), [architecture](docs/architecture.md) and [data model](docs/data-model.md).
 
 ## Planned stack
 
